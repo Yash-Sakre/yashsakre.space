@@ -1,19 +1,19 @@
 import { Hero } from "@/components/sections/hero";
-import { TechStack } from "@/components/sections/tech-stack";
+import { Contributions } from "@/components/sections/contributions";
 import { Experience } from "@/components/sections/experience";
 import { Projects } from "@/components/sections/projects";
-import { Packages } from "@/components/sections/packages";
-import { Contact } from "@/components/sections/contact";
+import { Notes } from "@/components/sections/notes";
+import { PixelTrail } from "@/components/pixel/pixel-trail";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <TechStack />
+      <Contributions />
       <Experience />
       <Projects />
-      <Packages />
-      <Contact />
+      <Notes />
+      <PixelTrail />
     </>
   );
 }

@@ -21,7 +21,7 @@ export function SocialLinks({ className }: { className?: string }) {
             href={href}
             aria-label={label}
             {...(external ? { target: "_blank", rel: "noreferrer noopener" } : {})}
-            className="-m-1 rounded-md p-1 text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="-m-1 rounded-xs p-1 text-muted-foreground transition-colors hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Icon className="size-[1.15rem]" />
           </a>

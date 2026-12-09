@@ -1,12 +1,12 @@
 # Yash Sakre — Portfolio
 
-A minimal, fast portfolio plus a small shadcn-compatible component registry,
-built with a modern TypeScript-first stack.
+A fast, pixel-flavored portfolio built with a modern TypeScript-first stack.
 
 ## Stack
 
 - **Next.js 16** (App Router) + **React 19**
-- **Tailwind CSS v4** with OKLCH design tokens (red primary accent)
+- **Tailwind CSS v4** with OKLCH design tokens (violet brand accent)
+- **Geist Pixel** (`geist` package) — pixel accent face (name, numbers)
 - **next-themes** — dark / light theme switcher (defaults to dark)
 - **Motion** (`motion/react`) — subtle scroll reveals
 - **lucide-react** — icons (brand icons are inline SVG in `src/components/icons.tsx`)
@@ -25,11 +25,10 @@ pnpm dev        # http://localhost:3000
 Other scripts:
 
 ```bash
-pnpm build      # build the registry, then a production build
+pnpm build      # production build
 pnpm start      # serve the production build
 pnpm lint       # eslint
 pnpm typecheck  # tsc --noEmit
-pnpm registry   # regenerate public/r/*.json only
 ```
 
 ## Editing content
@@ -38,29 +37,19 @@ pnpm registry   # regenerate public/r/*.json only
 Update your profile, experience, tech stack, projects, and links there — every
 section reads from it. Nothing else needs to change for a content update.
 
-- `profile` — name, role, tagline, summary, email, phone, location
+- `profile` — name, role, tagline, summary, email, location, photo
 - `socials` — GitHub / LinkedIn / email
 - `experiences` — work history (Intozi) with per-role highlights
-- `skillGroups` — tech stack, grouped
-- `projects` — set `featured: true` on one to give it the large hero card
+- `techStack` — ordered logo keys shown in the hero
+- `projects` — name, tagline, links, and a thumbnail for the hover preview
 - `education` / `achievements`
 
-## Component registry
+**Hero photo:** drop a square photo at `public/avatar.jpg` (or change
+`profile.photo`). Until it exists, the hero shows the pixel logo instead.
 
-Reusable UI pieces are published as a [shadcn](https://ui.shadcn.com) registry
-and showcased at `/components`.
-
-- The manifest lives in [`scripts/registry.mjs`](scripts/registry.mjs) (`REGISTRY`).
-- The script writes `public/r/<name>.json` plus `public/r/registry.json`.
-  These files are generated and git-ignored; `pnpm dev` and `pnpm build`
-  regenerate them.
-- Install a component elsewhere with:
-
-  ```bash
-  npx shadcn@latest add https://<your-domain>/r/<name>.json
-  ```
-
-To add a component, add an entry to `REGISTRY` pointing at its source file.
+**Notes** live in [`src/lib/notes.ts`](src/lib/notes.ts). Notes marked
+`draft: true` show only in `pnpm dev`; production builds leave them out, and
+the Notes section, `/notes` page and footer link appear once one is published.
 
 ## Structure
 
@@ -69,28 +58,29 @@ src/
 ├─ app/
 │  ├─ layout.tsx        # fonts, metadata, ThemeProvider, Navbar + Footer shell
 │  ├─ page.tsx          # assembles the sections
+│  ├─ work/[slug]/      # project pages
+│  ├─ notes/            # notes index + [slug] pages
+│  ├─ opengraph-image.tsx  # generated share images (also per project / note)
 │  ├─ globals.css       # Tailwind v4 + design tokens (light/dark)
-│  ├─ icon.svg          # favicon
-│  └─ components/       # registry catalog + per-component pages
+│  └─ icon.svg          # favicon
 ├─ components/
-│  ├─ registry/         # catalog, preview panel, code block, install tabs
-│  ├─ sections/         # hero, experience, tech-stack, projects, contact
-│  ├─ ui/               # button, badge, hover-preview primitives
-│  ├─ navbar.tsx · footer.tsx · theme-toggle.tsx · reveal.tsx · …
+│  ├─ pixel/            # pixel effects: hero field, image reveal, portrait, theme wipe, text scramble
+│  ├─ sections/         # hero (incl. tech stack), contributions, experience, projects, notes
+│  ├─ navbar.tsx · footer.tsx (contact) · cta-link.tsx · section.tsx · …
 └─ lib/
    ├─ data.ts           # ← single source of truth for content
-   ├─ highlight.ts      # shiki code highlighting
+   ├─ notes.ts          # write-ups (drafts are dev-only)
+   ├─ github.ts         # GitHub contributions calendar
+   ├─ og-card.tsx · pixel-font.ts  # share-image renderer + 5×7 bitmap font
+   ├─ sound.ts          # optional 8-bit UI sounds (off by default)
    └─ utils.ts          # cn() helper
-scripts/
-└─ registry.mjs         # builds public/r/ registry JSON
 ```
 
 ## Customization notes
 
-- **Primary color:** change `--primary` (and `--ring`) in `src/app/globals.css`.
+- **Brand color:** change `--brand` (light and `.dark`) in `src/app/globals.css`.
 - **Theme default:** `defaultTheme` in `src/app/layout.tsx`.
-- **Domain:** set your real domain in both `metadataBase`
-  (`src/app/layout.tsx`) and `BASE_URL` (`scripts/registry.mjs`).
+- **Domain:** set your real domain in `metadataBase` (`src/app/layout.tsx`).
 - **Resume download:** drop `resume.pdf` into `public/` and wire a link in the
   hero or nav if you want a download button.
 

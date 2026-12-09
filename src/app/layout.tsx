@@ -1,11 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { GeistPixelSquare } from "geist/font/pixel/square";
 import "./globals.css";
 
-import { profile } from "@/lib/data";
+import { profile, siteUrl } from "@/lib/data";
 import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { ScrollToTop } from "@/components/scroll-to-top";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -18,7 +20,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://yashsakre.space"),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${profile.name} — ${profile.role}`,
     template: `%s · ${profile.name}`,
@@ -51,8 +53,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f7f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#141414" },
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0b" },
   ],
 };
 
@@ -65,16 +67,24 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} h-full`}
+      // Keep smooth scrolling for in-page links, but not for page changes.
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} ${GeistPixelSquare.variable} h-full`}
     >
       <body>
         <ThemeProvider
           attribute="class"
-          defaultTheme="light"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
-          <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col">
+          {/* Page frame: two hairlines bounding the content column. */}
+          <div
+            aria-hidden
+            className="pointer-events-none fixed inset-y-0 left-1/2 z-0 hidden w-full max-w-4xl -translate-x-1/2 border-x border-border md:block"
+          />
+          <ScrollToTop />
+          <div className="relative flex min-h-screen w-full flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>
             <Footer />

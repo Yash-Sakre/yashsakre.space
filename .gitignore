@@ -11,8 +11,6 @@
 # production
 /build
 
-# generated: shadcn registry output (rebuilt by `pnpm registry`, `pnpm dev` and `pnpm build`)
-/public/r/
 
 # typescript
 *.tsbuildinfo
