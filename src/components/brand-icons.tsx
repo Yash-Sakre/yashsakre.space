@@ -40,7 +40,11 @@ export type BrandKey =
   | "vitest"
   | "jest"
   | "testinglibrary"
-  | "vercel";
+  | "vercel"
+  | "wasm"
+  | "antdesign"
+  | "reactrouter"
+  | "biome";
 
 type IconDef = { label: string; viewBox: string; mono: boolean; body: string };
 
@@ -225,6 +229,30 @@ export const BRAND_ICONS: Record<BrandKey, IconDef> = {
     mono: true,
     body: "<path fill=\"currentColor\" d=\"M64.002 8.576 128 119.424H0Zm0 0\"/>",
   },
+  wasm: {
+    label: "WebAssembly",
+    viewBox: "0 0 128 128",
+    mono: false,
+    body: "<path fill=\"#654ff0\" d=\"M.223.222v127.555h127.555V.222H78.594c.014.227.036.455.036.686 0 8.08-6.55 14.626-14.63 14.626-8.078 0-14.625-6.546-14.625-14.626 0-.231.022-.459.031-.686zm29.595 68.746h8.445l5.782 30.738h.107l6.968-30.738h7.908l6.265 31.119h.106l6.597-31.119h8.284l-10.765 45.156H61.12l-6.213-30.738H54.8l-6.7 30.738h-8.557zm59.994 0h13.334l13.284 45.156h-8.77l-2.879-10.051H89.59l-2.212 10.05h-8.5ZM94.895 80.1l-3.684 16.57h11.473L98.448 80.1Z\"/>",
+  },
+  antdesign: {
+    label: "Ant Design",
+    viewBox: "0 0 128 128",
+    mono: false,
+    body: "<defs><linearGradient id=\"antdesign-a\" x1=\".621\" x2=\"1.082\" y1=\"0\" y2=\".379\" gradientTransform=\"matrix(94.54297 0 0 127.17188 .418 .406)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#4285eb\"/><stop offset=\"1\" stop-color=\"#2ec7ff\"/></linearGradient><linearGradient id=\"antdesign-b\" x1=\".696\" x2=\".54\" y1=\"0\" y2=\"1.085\" gradientTransform=\"matrix(94.54297 0 0 127.17188 .418 .406)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#29cdff\"/><stop offset=\".379\" stop-color=\"#148eff\"/><stop offset=\"1\" stop-color=\"#0a60ff\"/></linearGradient><linearGradient id=\"antdesign-c\" x1=\".697\" x2=\".167\" y1=\"-.13\" y2=\"1.174\" gradientTransform=\"matrix(31.49219 0 0 49.5586 96.176 39.402)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#fa816e\"/><stop offset=\".415\" stop-color=\"#f74a5c\"/><stop offset=\"1\" stop-color=\"#f51d2c\"/></linearGradient><linearGradient id=\"antdesign-d\" x1=\".681\" x2=\".304\" y1=\"-.357\" y2=\"1.149\" gradientTransform=\"matrix(30.21094 0 0 30.1836 49.227 49.188)\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#fa8e7d\"/><stop offset=\".513\" stop-color=\"#f74a5c\"/><stop offset=\"1\" stop-color=\"#f51d2c\"/></linearGradient></defs><path fill=\"url(#antdesign-a)\" d=\"M58.617 2.672 2.676 58.566a7.672 7.672 0 0 0 0 10.868l55.941 55.894a7.684 7.684 0 0 0 10.871 0l23.457-23.437a6.891 6.891 0 0 0 0-9.746 6.9 6.9 0 0 0-9.754 0l-17.78 17.765c-.75.75-1.888.75-2.634 0L18.102 65.277c-.747-.75-.747-1.886 0-2.632l44.675-44.637c.746-.746 1.883-.746 2.633 0l17.781 17.765a6.9 6.9 0 0 0 9.754 0 6.891 6.891 0 0 0 0-9.746L69.492 2.594c-3.02-2.938-7.879-2.914-10.875.078Zm0 0\"/><path fill=\"url(#antdesign-b)\" d=\"M58.617 2.672 2.676 58.566a7.672 7.672 0 0 0 0 10.868l55.941 55.894a7.684 7.684 0 0 0 10.871 0l23.457-23.437a6.891 6.891 0 0 0 0-9.746 6.9 6.9 0 0 0-9.754 0l-17.78 17.765c-.75.75-1.888.75-2.634 0L18.102 65.277c-.747-.75-.747-1.886 0-2.632l44.675-44.637c1.864-1.606 4.903-4.86 9.371-5.621 3.317-.567 6.946.68 10.883 3.734-2.633-2.633-7.144-7.14-13.539-13.527-3.02-2.938-7.879-2.914-10.875.078Zm0 0\"/><path fill=\"url(#antdesign-c)\" d=\"M98.36 86.945a6.9 6.9 0 0 0 9.753 0l17.301-17.285a7.667 7.667 0 0 0 0-10.863l-17.453-17.379a6.91 6.91 0 0 0-9.762.012 6.884 6.884 0 0 0 0 9.746l11.79 11.777a1.826 1.826 0 0 1 0 2.629l-11.63 11.621a6.88 6.88 0 0 0 0 9.742Zm0 0\"/><path fill=\"url(#antdesign-d)\" fill-rule=\"evenodd\" d=\"M79.438 64.281c0-8.336-6.762-15.094-15.106-15.094-8.34 0-15.105 6.758-15.105 15.094 0 8.332 6.765 15.09 15.105 15.09 8.344 0 15.106-6.758 15.106-15.09Zm0 0\"/>",
+  },
+  reactrouter: {
+    label: "React Router",
+    viewBox: "0 0 128 128",
+    mono: false,
+    body: "<path d=\"M99.04 50.315c-3.646-1.148-5.528-.761-9.351-1.18-5.91-.645-8.265-2.959-9.264-8.913-.559-3.324.101-8.191-1.326-11.204-2.729-5.746-9.115-8.323-15.53-6.852-5.417 1.244-9.924 6.666-10.174 12.232-.285 6.355 3.33 11.778 9.537 13.65 2.95.89 6.083 1.338 9.163 1.565 5.649.413 6.083 3.558 7.61 6.147.964 1.632 1.897 3.24 1.897 8.107s-.939 6.474-1.896 8.106c-1.528 2.583-3.413 4.275-9.062 4.693-3.08.228-6.22.676-9.162 1.567-6.208 1.877-9.823 7.293-9.538 13.649.25 5.566 4.757 10.988 10.174 12.232 6.415 1.476 12.801-1.106 15.53-6.852 1.433-3.013 2.218-6.427 2.777-9.75 1.005-5.955 3.36-8.269 9.264-8.915 3.823-.418 7.78 0 11.363-2.038 3.785-2.77 7.168-6.93 7.168-12.692 0-5.764-3.645-11.806-9.18-13.552z\" fill=\"#F44250\"/><path d=\"M38.4 77.373c-7.45 0-13.528-6.098-13.528-13.575 0-7.476 6.077-13.574 13.527-13.574 7.45 0 13.528 6.098 13.528 13.574 0 7.47-6.083 13.575-13.528 13.575zM13.48 104.96C6.04 104.942-.018 98.82 0 91.337c.018-7.47 6.119-13.55 13.575-13.526 7.444.018 13.503 6.14 13.48 13.622-.018 7.464-6.12 13.545-13.575 13.527zm100.512 0c-7.462.041-13.586-6.015-13.629-13.473-.041-7.488 5.994-13.634 13.426-13.676 7.462-.042 13.587 6.014 13.629 13.472.041 7.482-5.994 13.635-13.426 13.677z\" fill=\"currentColor\"/>",
+  },
+  biome: {
+    label: "Biome",
+    viewBox: "0 0 128 128",
+    mono: false,
+    body: "<path fill=\"#60a5fa\" d=\"M64 8.584 35.487 57.967a64.358 64.358 0 0 1 33.735-1.17l9.635 2.27-9.054 38.429-9.665-2.261c-11.855-2.802-23.23 3.421-28.053 13.356l-8.924-4.312C29.964 90.222 46 81.719 62.429 85.6l4.522-19.159A54.419 54.419 0 0 0 20.67 76.736 54.469 54.469 0 0 0 0 119.416h128zm0 0\"/>",
+  },
 };
 
 export const BRAND_ORDER: BrandKey[] = [
@@ -258,6 +286,10 @@ export const BRAND_ORDER: BrandKey[] = [
   "jest",
   "testinglibrary",
   "vercel",
+  "wasm",
+  "antdesign",
+  "reactrouter",
+  "biome",
 ];
 
 /** Maps free-text tech names (from data.ts) to a brand icon, when one exists. */
@@ -314,6 +346,12 @@ const ALIASES: Record<string, BrandKey> = {
   fastify: "fastify",
   sqlite: "sqlite",
   "better-sqlite3": "sqlite",
+  "webassembly": "wasm",
+  "wasm": "wasm",
+  "ant design": "antdesign",
+  "antd": "antdesign",
+  "react router": "reactrouter",
+  "biome": "biome",
 };
 
 export function brandKeyFor(name: string): BrandKey | null {

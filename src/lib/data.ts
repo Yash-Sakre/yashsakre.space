@@ -37,13 +37,13 @@ export const profile = {
     { text: ", " },
     { text: "Next.js", strong: true },
     { text: ", and " },
-    { text: "Electron", strong: true },
+    { text: "Tauri", strong: true },
     { text: "." },
   ] satisfies BioSegment[],
 
   tagline: "Frontend engineer building fast, production-grade interfaces for real-time products.",
   summary:
-    "Frontend engineer with ~2 years of experience building performance-intensive, real-time web apps — WebSocket-driven systems, HLS/H.265 video streaming, build optimization, and reusable design systems.",
+    "Frontend engineer with ~2 years of experience building performance-intensive, real-time web apps — WebSocket-driven systems, HLS video playback and export, build optimization, and reusable design systems.",
 } as const;
 
 export const socials = {
@@ -58,31 +58,21 @@ export const techStack = [
   "javascript",
   "html5",
   "css3",
-  "python",
-  "rust",
   "react",
   "nextjs",
   "redux",
   "tailwindcss",
   "sass",
   "framermotion",
-  "electron",
   "tauri",
-  "webrtc",
   "nodejs",
   "fastify",
-  "postgresql",
   "sqlite",
-  "mongodb",
-  "prisma",
   "git",
   "docker",
   "nginx",
   "vitejs",
   "storybook",
-  "vitest",
-  "jest",
-  "testinglibrary",
   "vercel",
 ] as const;
 
@@ -114,36 +104,36 @@ export const experiences: Experience[] = [
     type: "Full-time",
     summary:
       "Frontend for a computer-vision automation platform: the real-time dashboards, video tooling, and workflow builder operators use to run cameras, services, and pipelines from one place.",
-    tech: ["React", "TypeScript", "Electron", "Redux", "Tailwind CSS", "Storybook", "Vite", "Docker", "Nginx"],
+    tech: ["React", "TypeScript", "JavaScript", "React Router", "Ant Design", "Tailwind CSS", "Storybook", "Vite", "WebAssembly", "Biome", "Docker", "Nginx"],
     highlights: [
       {
-        title: "Real-time Automation Dashboard",
+        title: "Workflow & GPU Orchestration Platform",
         description:
-          "Built a node-based workflow builder in React Flow where operators compose and run Docker-backed service pipelines visually. A WebSocket event layer streams live execution state and camera switching back to the canvas. Cut manual operational effort by 40%.",
+          "Built a workflow builder in React Flow where operators compose and run Docker-backed AI pipelines visually, with connection validation, cycle detection, and prompt-to-flow generation. A drag-and-drop console then deploys those services onto GPU servers, with GPU auto-assignment and container start/stop. Partnered with the backend team to define the WebSocket event schema that streams live execution state. Cut manual operational effort by 40%.",
         tags: ["React Flow", "WebSockets", "Docker"],
       },
       {
-        title: "Cross-Platform Video Management System",
+        title: "Recording & Video Export",
         description:
-          "Building an Electron desktop client that decodes H.265 (HEVC) on the client and plays HLS — 100 concurrent streams, each reaching its first frame in under 2s.",
-        tags: ["Electron", "H.265 / HLS", "Performance"],
+          "Shipped multi-camera recording playback on an NGINX VOD backend, with seek, scrubbing, and keyboard shortcuts. Built in-browser HLS → MP4 clip export on ffmpeg.wasm, with no server and no re-encoding: a 10-minute clip exports in 5.6s, 107x realtime.",
+        tags: ["HLS", "ffmpeg.wasm", "NGINX VOD"],
       },
       {
-        title: "Recording & Streaming Pipeline",
+        title: "Build, Bundle & State Architecture",
         description:
-          "Shipped recording management and playback on an NGINX VOD backend — seek, scrubbing, and export across multi-camera deployments.",
-        tags: ["NGINX VOD", "HLS", "Media"],
+          "Led the migration to Vite 8 (Rolldown), taking production builds from 49s to 7s — 7x faster. Lazy loading every route then cut the JavaScript the login page downloads from 15.5 MB to about 1.3 MB, over 90% less. Virtualized large device, ROI, and event lists with TanStack Virtual, and moved state management from Redux to TanStack Query and Zustand.",
+        tags: ["Vite", "TanStack Query", "Virtualization"],
       },
       {
-        title: "Build & Bundle Optimization",
+        title: "Main-Thread Performance",
         description:
-          "Migrated the codebase to Vite 8 (Rolldown), taking production builds from 49s to 7s — 7x faster. Lazy loading every route then cut the JavaScript the login page downloads from 15.5 MB to about 1.3 MB, over 90% less.",
-        tags: ["Vite", "Rolldown", "Code Splitting"],
+          "Moved PBKDF2 decryption (100K iterations) off the main thread behind a single async API: native Web Crypto on HTTPS, a CryptoJS Web Worker on HTTP. That removed 11.9s of UI blocking and cut processing time from 31.9s to 5.5s.",
+        tags: ["Web Workers", "Web Crypto", "Performance"],
       },
       {
         title: "Design System & Component Library",
         description:
-          "Set up a Storybook design system of 40+ components with shared tokens, variants, and docs. Adopted across 3 applications, it cut the time to build new feature UI by about 30%.",
+          "Owned a Storybook design system of 40+ components with shared tokens, variants, and docs, and drove its adoption across 3 applications. It cut the time to build new feature UI by about 30%.",
         tags: ["Storybook", "Design System", "Components"],
       },
     ],
@@ -166,27 +156,27 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "atlas",
+    name: "Atlas",
+    year: "2026",
+    tagline: "Map a React codebase without running it.",
+    description:
+      "A static-analysis CLI, published on npm as codebase-atlas, that maps a React/TypeScript codebase from its AST, so developers find the components, hooks, utilities, and routes that already exist before writing new ones. On a 1,211-file production codebase it catalogued 2,394 reusable assets and flagged 201 duplicate candidates, 32 dead exports, and 135 unused CSS selectors, all explorable in an interactive dependency-graph dashboard. It also ships an MCP server, so AI coding agents (Claude Code, Codex, Cursor) check for existing code before generating new code.",
+    tech: ["TypeScript", "Node.js", "React", "AST Analysis", "MCP", "Vite"],
+    github: "https://github.com/Yash-Sakre/atlas",
+    live: "https://yash-sakre.github.io/atlas/",
+    image: "/thumbnails/atlas.png",
+  },
+  {
     slug: "mnemo",
     name: "Mnemo",
     year: "2026",
     tagline: "Every photo you've ever taken, remembered.",
     description:
-      "A private photo and video browser for Windows and Linux. Point it at a library of up to 100,000 files and browse by date, place, or camera — everything stays on your machine, and no file is ever moved or modified. Under the hood, a Tauri 2 shell supervises a Node.js backend over a token-secured loopback API. It indexes 10,000 files in 32 seconds and re-scans an unchanged library in 0.3s. HEIC photos decode in WebAssembly worker threads (grid tiles went from 1.4s to ~30ms), previews render in memory rather than to disk, and perceptual hashing finds look-alike duplicates.",
-    tech: ["Tauri", "React", "TypeScript", "Node.js", "Fastify", "SQLite", "Rust"],
+      "A private photo and video browser for Windows and Linux. Point it at a library of up to 100,000 files and browse by date, place, camera, or what's in the picture — everything stays on your machine, and no file is ever moved or modified. Under the hood, a Tauri 2 shell supervises a Node.js backend over a token-secured loopback API. It indexes 10,000 files in 32 seconds and re-scans an unchanged library in 0.3s. HEIC photos decode in WebAssembly worker threads (grid tiles went from 1.4s to ~30ms), previews render in memory rather than to disk, and perceptual hashing finds look-alike duplicates. On-device AI captioning describes every photo with Florence-2 on ONNX Runtime, indexed in SQLite FTS5 so you can search for \"waterfall\" or \"birthday cake\". The inference loop runs directly on ONNX Runtime with a key/value cache, matching transformers.js output at about twice the speed, and WebGPU offload takes a photo from 3.6s to 1.2s on a GTX 1650.",
+    tech: ["Tauri", "React", "TypeScript", "Node.js", "Fastify", "SQLite", "Rust", "ONNX Runtime"],
     live: "https://getmnemo.pages.dev",
     image: "/thumbnails/mnemo.png",
-  },
-  {
-    slug: "atlas",
-    name: "Atlas",
-    year: "2025",
-    tagline: "Map a React codebase without running it.",
-    description:
-      "Point Atlas at a React codebase and get a map of it without running a line. It discovers components, hooks, utilities, stores, and routes — 1,300 files in 36 seconds — then builds dependency graphs and import maps from the AST and flags circular dependencies and dead code. An interactive dashboard ties it together for finding your way around code you didn't write.",
-    tech: ["React", "TypeScript", "AST Analysis", "Vite", "Node.js"],
-    github: "https://github.com/Yash-Sakre/atlas",
-    live: "https://yash-sakre.github.io/atlas/",
-    image: "/thumbnails/atlas.png",
   },
   {
     slug: "brrt",
