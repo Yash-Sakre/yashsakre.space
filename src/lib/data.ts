@@ -12,7 +12,7 @@ export const profile = {
   name: "Yash Sakre",
   firstName: "Yash",
   role: "Frontend Software Engineer",
-  company: "Intozi",
+  company: "Intozi Tech",
   location: "Gurugram, India",
   email: "yashsakre940@gmail.com",
   available: true,
@@ -43,7 +43,7 @@ export const profile = {
 
   tagline: "Frontend engineer building fast, production-grade interfaces for real-time products.",
   summary:
-    "Frontend engineer with ~2 years of experience building performance-intensive, real-time web apps — WebSocket-driven systems, HLS video playback and export, build optimization, and reusable design systems.",
+    "Frontend engineer with about 2 years of experience building React and TypeScript apps for camera-video and AI-pipeline products. Focused on web performance: 7x faster builds, 90%+ less JavaScript on first load, and heavy work moved off the main thread with Web Workers, WebAssembly, and WebGPU. Also builds in-browser video tooling and a shared design system.",
 } as const;
 
 export const socials = {
@@ -66,8 +66,13 @@ export const techStack = [
   "framermotion",
   "tauri",
   "nodejs",
+  "antdesign",
+  "wasm",
   "fastify",
   "sqlite",
+  "vitest",
+  "testinglibrary",
+  "biome",
   "git",
   "docker",
   "nginx",
@@ -96,7 +101,7 @@ export type Experience = {
 
 export const experiences: Experience[] = [
   {
-    company: "Intozi",
+    company: "Intozi Tech",
     role: "Software Developer (Frontend)",
     period: "Jan 2025 — Present",
     current: true,
@@ -104,37 +109,49 @@ export const experiences: Experience[] = [
     type: "Full-time",
     summary:
       "Frontend for a computer-vision automation platform: the real-time dashboards, video tooling, and workflow builder operators use to run cameras, services, and pipelines from one place.",
-    tech: ["React", "TypeScript", "JavaScript", "React Router", "Ant Design", "Tailwind CSS", "Storybook", "Vite", "WebAssembly", "Biome", "Docker", "Nginx"],
+    tech: ["React", "TypeScript", "JavaScript", "React Router", "Ant Design", "Tailwind CSS", "Storybook", "Vite", "WebAssembly", "Vitest", "React Testing Library", "Biome", "Docker", "Nginx"],
     highlights: [
-      {
-        title: "Workflow & GPU Orchestration Platform",
-        description:
-          "Built a workflow builder in React Flow where operators compose and run Docker-backed AI pipelines visually, with connection validation, cycle detection, and prompt-to-flow generation. A drag-and-drop console then deploys those services onto GPU servers, with GPU auto-assignment and container start/stop. Partnered with the backend team to define the WebSocket event schema that streams live execution state. Cut manual operational effort by 40%.",
-        tags: ["React Flow", "WebSockets", "Docker"],
-      },
-      {
-        title: "Recording & Video Export",
-        description:
-          "Shipped multi-camera recording playback on an NGINX VOD backend, with seek, scrubbing, and keyboard shortcuts. Built in-browser HLS → MP4 clip export on ffmpeg.wasm, with no server and no re-encoding: a 10-minute clip exports in 5.6s, 107x realtime.",
-        tags: ["HLS", "ffmpeg.wasm", "NGINX VOD"],
-      },
       {
         title: "Build, Bundle & State Architecture",
         description:
-          "Led the migration to Vite 8 (Rolldown), taking production builds from 49s to 7s — 7x faster. Lazy loading every route then cut the JavaScript the login page downloads from 15.5 MB to about 1.3 MB, over 90% less. Virtualized large device, ROI, and event lists with TanStack Virtual, and moved state management from Redux to TanStack Query and Zustand.",
+          "Led the migration to Vite 8 (Rolldown), taking production builds from 49s to 7s — 7x faster. Route lazy loading and lodash tree-shaking then cut the JavaScript the login page downloads from 15.5 MB to 1.3 MB, 92% less. Replaced Redux with TanStack Query and Zustand, and virtualized large lists with TanStack Virtual.",
         tags: ["Vite", "TanStack Query", "Virtualization"],
       },
       {
         title: "Main-Thread Performance",
         description:
-          "Moved PBKDF2 decryption (100K iterations) off the main thread behind a single async API: native Web Crypto on HTTPS, a CryptoJS Web Worker on HTTP. That removed 11.9s of UI blocking and cut processing time from 31.9s to 5.5s.",
+          "Moved PBKDF2 decryption (100K iterations) off the main thread behind a single async API, cutting the blocking per decrypt from 0.8s to about 17ms. A lighter storage-key format took another 1.7s off page load.",
         tags: ["Web Workers", "Web Crypto", "Performance"],
+      },
+      {
+        title: "Recordings Module",
+        description:
+          "Built multi-camera recording playback on an NGINX VOD backend, with seek and scrubbing. Added in-browser HLS → MP4 clip export on ffmpeg.wasm, with no server and no re-encoding, running at 107x realtime.",
+        tags: ["HLS", "ffmpeg.wasm", "NGINX VOD"],
+      },
+      {
+        title: "No-Code Pipeline Builder & GPU Orchestration",
+        description:
+          "Built a React Flow builder that links AI models with event, alert, and logic blocks into video-analytics apps, with live status over WebSockets. A drag-and-drop tool then places those AI apps and cameras on GPU servers. It manages 700+ cameras and cut manual ops by 40%.",
+        tags: ["React Flow", "WebSockets", "Drag & Drop"],
+      },
+      {
+        title: "Real-time Notification Pipeline",
+        description:
+          "Built the real-time notification pipeline from scratch, carrying alerts from live events to the user: event intake, grouping, Do Not Disturb filtering, and delivery to live alerts and a notification tray.",
+        tags: ["WebSockets", "Real-time", "Notifications"],
       },
       {
         title: "Design System & Component Library",
         description:
-          "Owned a Storybook design system of 40+ components with shared tokens, variants, and docs, and drove its adoption across 3 applications. It cut the time to build new feature UI by about 30%.",
+          "Owned a Storybook design system of 40+ React components with shared tokens and docs, adopted across 3 apps. It cut the time to build new feature UI by about 30%.",
         tags: ["Storybook", "Design System", "Components"],
+      },
+      {
+        title: "Codebase Cleanup & Theming",
+        description:
+          "Led a codebase cleanup: replaced hardcoded colours with light and dark theme tokens, restructured folders and icons, set up Biome linting, and wrote a performance audit.",
+        tags: ["Theming", "Biome", "Refactoring"],
       },
     ],
   },
@@ -161,8 +178,8 @@ export const projects: Project[] = [
     year: "2026",
     tagline: "Map a React codebase without running it.",
     description:
-      "A static-analysis CLI, published on npm as codebase-atlas, that maps a React/TypeScript codebase from its AST, so developers find the components, hooks, utilities, and routes that already exist before writing new ones. On a 1,211-file production codebase it catalogued 2,394 reusable assets and flagged 201 duplicate candidates, 32 dead exports, and 135 unused CSS selectors, all explorable in an interactive dependency-graph dashboard. It also ships an MCP server, so AI coding agents (Claude Code, Codex, Cursor) check for existing code before generating new code.",
-    tech: ["TypeScript", "Node.js", "React", "AST Analysis", "MCP", "Vite"],
+      "A static-analysis CLI, published on npm as codebase-atlas, that maps a React/TypeScript codebase from its AST, so developers find the components, hooks, utilities, and routes that already exist before writing new ones. On a 1,211-file production codebase it catalogued 2,394 reusable assets and flagged 201 duplicate candidates, 32 dead exports, and 135 unused CSS selectors, all explorable in an interactive dependency-graph dashboard. It also ships an MCP server, so AI coding agents (Claude Code, Codex, Cursor) check for existing code before generating new code. Covered by 31 Vitest tests, including integration tests for Next.js route detection in monorepos.",
+    tech: ["TypeScript", "Node.js", "React", "AST Analysis", "MCP", "Vite", "Vitest"],
     github: "https://github.com/Yash-Sakre/atlas",
     live: "https://yash-sakre.github.io/atlas/",
     image: "/thumbnails/atlas.png",
@@ -214,5 +231,10 @@ export const achievements: Credential[] = [
     title: "Finalist — Smart India Hackathon 2022",
     detail: "Reached the finals on a DRDO problem statement.",
     meta: "SIH 2022",
+  },
+  {
+    title: "Lead Organizer — OpinHacks 2023",
+    detail: "Led the organizing of a college hackathon at Bhilai Institute of Technology, Durg, with about 200 participants.",
+    meta: "College Hackathon",
   },
 ];
